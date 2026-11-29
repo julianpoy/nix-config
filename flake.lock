@@ -23,11 +23,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1795225900,
-        "narHash": "sha256-JH+t+4blIsnmA/id7pG4NCIV+qTdgLs07o2rwNAfHuE=",
+        "lastModified": 1795970482,
+        "narHash": "sha256-wnEcwFAzBDmnpi7cHglz41TWQeYGE+YGLArP06GLTTI=",
         "owner": "julianpoy",
         "repo": "dotfiles",
-        "rev": "7929eb3a7274c226f3b625dd5f66cc18f71a2238",
+        "rev": "1ff9d86f470cf0d5d7b3dc88d089f3b4e0772e4e",
         "type": "github"
       },
       "original": {
