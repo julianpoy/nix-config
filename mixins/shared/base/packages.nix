@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  pkgsUnstable,
   ...
 }: {
   environment.systemPackages = with pkgs; [
@@ -26,7 +27,7 @@
     dnsutils
     cifs-utils
     wakeonlan
-    ghostty
+    pkgsUnstable.ghostty
     qpwgraph
     ncdu
     powerline-fonts
