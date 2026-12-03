@@ -5,10 +5,9 @@
 }: {
   # These are additions to the shared git-sensible mixin
   programs.git = {
-    userName = "Chris Meyer";
-    userEmail = "chrismeyer175@gmail.com";
-
-    extraConfig = {
+    settings = {
+      user.name = "Chris Meyer";
+      user.email = "chrismeyer175@gmail.com";
       commit.gpgsign = true;
       tag.gpgSign = true;
       user.signingkey = "0x490DEEFCA7F3BE86";

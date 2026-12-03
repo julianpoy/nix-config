@@ -10,8 +10,9 @@
     description = "Coder agent";
     wantedBy = ["multi-user.target"];
     after = ["network-online.target"];
+    wants = ["network-online.target"];
     serviceConfig = {
-      ExecStart = "${pkgs.coder}/bin/coder agent start --token \"$CODER_AGENT_TOKEN\"";
+      ExecStart = "${pkgsUnstable.coder}/bin/coder agent start --token \"$CODER_AGENT_TOKEN\"";
       Restart = "always";
     };
   };

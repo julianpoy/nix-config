@@ -3,31 +3,28 @@
   inputs = {
     # Automatic disk management/partitioning
     disko.url = "github:nix-community/disko";
-    disko.inputs.nixpkgs.follows = "nixpkgs-2605";
+    disko.inputs.nixpkgs.follows = "nixpkgs-2611";
 
     # Automatic management of flatpak dependencies
     nix-flatpak.url = "github:gmodena/nix-flatpak?ref=v0.7.0";
 
     nixos-hardware.url = "github:NixOS/nixos-hardware";
 
-    nixpkgs-2505.url = "github:NixOS/nixpkgs/nixos-25.05";
-    nixpkgs-2511.url = "github:NixOS/nixpkgs/nixos-25.11";
     nixpkgs-2605.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs-2611.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    home-manager-2505.url = "github:nix-community/home-manager/release-25.05";
-    home-manager-2505.inputs.nixpkgs.follows = "nixpkgs-2505";
-    home-manager-2511.url = "github:nix-community/home-manager/release-25.11";
-    home-manager-2511.inputs.nixpkgs.follows = "nixpkgs-2511";
     home-manager-2605.url = "github:nix-community/home-manager/release-26.05";
     home-manager-2605.inputs.nixpkgs.follows = "nixpkgs-2605";
+    home-manager-2611.url = "github:nix-community/home-manager/release-26.11";
+    home-manager-2611.inputs.nixpkgs.follows = "nixpkgs-2611";
 
     plasma-manager.url = "github:nix-community/plasma-manager";
-    plasma-manager.inputs.nixpkgs.follows = "nixpkgs-2605";
-    plasma-manager.inputs.home-manager.follows = "home-manager-2605";
+    plasma-manager.inputs.nixpkgs.follows = "nixpkgs-2611";
+    plasma-manager.inputs.home-manager.follows = "home-manager-2611";
 
     sops-nix.url = "github:Mic92/sops-nix";
-    sops-nix.inputs.nixpkgs.follows = "nixpkgs-2605";
+    sops-nix.inputs.nixpkgs.follows = "nixpkgs-2611";
 
     dotfiles.url = "github:julianpoy/dotfiles";
     dotfiles.flake = false;

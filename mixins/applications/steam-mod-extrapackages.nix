@@ -9,8 +9,8 @@
   programs.steam.package = pkgs.steam.override {
     extraPkgs = pkgs':
       with pkgs'; [
-        xorg.libICE
-        xorg.libSM
+        libice
+        libsm
       ];
   };
 }

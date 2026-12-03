@@ -15,13 +15,13 @@
     libgbm
     systemd
 
-    xorg.libX11
-    xorg.libXcursor
-    xorg.libXrandr
-    xorg.libXdamage
-    xorg.libXcomposite
-    xorg.libXi
-    xorg.libXtst
+    libx11
+    libxcursor
+    libxrandr
+    libxdamage
+    libxcomposite
+    libxi
+    libxtst
   ];
 in
   pkgs.stdenv.mkDerivation {

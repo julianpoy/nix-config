@@ -11,11 +11,11 @@
 
   programs.git = {
     enable = true;
-    extraConfig.core.editor = lib.mkIf (config.programs.neovim.enable) "nvim";
-    extraConfig.init.defaultBranch = "main";
+    settings.core.editor = lib.mkIf (config.programs.neovim.enable) "nvim";
+    settings.init.defaultBranch = "main";
     lfs.enable = true;
 
-    extraConfig = {
+    settings = {
       push.autoSetupRemote = true;
     };
   };

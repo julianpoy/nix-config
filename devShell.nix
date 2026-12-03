@@ -4,7 +4,7 @@
   ...
 }: {
   default = let
-    pkgs = import specialArgs.nixpkgs-2511 {
+    pkgs = import specialArgs.nixpkgs-2611 {
       system = "${system}";
     };
   in

@@ -4,8 +4,8 @@
   ...
 }: {
   # These are additions to the shared git-sensible mixin
-  programs.git = {
-    userName = "Jonathan Nuno";
-    userEmail = "jonathan_nuno@outlook.com";
+  programs.git.settings = {
+    user.name = "Jonathan Nuno";
+    user.email = "jonathan_nuno@outlook.com";
   };
 }

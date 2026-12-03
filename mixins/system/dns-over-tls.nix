@@ -4,7 +4,7 @@
   ...
 }: {
   imports = [
-    ../dnscache
+    ./dns-cache.nix
   ];
 
   networking.nameservers = [
@@ -12,7 +12,7 @@
     "1.0.0.1#one.one.one.one"
   ];
 
-  services.resolved = {
-    dnsovertls = "true";
+  services.resolved.settings.Resolve = {
+    DNSOverTLS = "true";
   };
 }

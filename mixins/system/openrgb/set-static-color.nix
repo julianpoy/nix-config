@@ -11,7 +11,7 @@
 
     ARGS=""
     for i in $(seq 0 $(($NUM_DEVICES - 1))); do
-      NUM_ZONES=$(openrgb --noautoconnect --list-devices | grep -E 'Zones: \'.*\'+' | sed -n '${i}p' | grep -oP "'.*?'" | wc -l)
+      NUM_ZONES=$(openrgb --noautoconnect --list-devices | grep -E 'Zones: \'.*\'+' | sed -n "$i"p | grep -oP "'.*?'" | wc -l)
       for j in $(seq 0 $(($NUM_ZONES - 1))); do
         ARGS=$ARGS --device $i --mode direct --color ${desiredColor} --zone $j --size 20
       done

@@ -3,8 +3,8 @@
   pkgs,
   ...
 }: {
-  services.scx = {
+  services.scx-loader = {
     enable = true;
-    scheduler = "scx_lavd";
+    config.default_sched = "scx_lavd";
   };
 }

@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  pkgsUnstable,
   ...
 }: {
   # We initialize hostname via the script
@@ -26,7 +27,7 @@
   nix.settings.extra-substituters = lib.mkForce ["https://attic.tartarus.cloud/tartarus?priority=30"];
 
   security.wrappers.coder = {
-    source = "${pkgs.coder}/bin/coder";
+    source = "${pkgsUnstable.coder}/bin/coder";
     capabilities = "cap_net_admin+ep";
     owner = "root";
     group = "root";

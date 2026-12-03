@@ -4,7 +4,7 @@
   ...
 }: {
   # Matches the Framework 13 7xx0u series internal mic input and fixes the 100% volume issue
-  wireplumber.extraConfig."51-mic-volume" = {
+  services.pipewire.wireplumber.extraConfig."51-mic-volume" = {
     "monitor.alsa.rules" = [
       {
         matches = [
