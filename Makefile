@@ -22,6 +22,9 @@ nixos.dry-build: check-target
 nixos.switch: check-target
 	sudo nixos-rebuild switch --flake .#${TARGET}
 
+nixos.switchnext: check-target
+	sudo nixos-rebuild boot --flake .#${TARGET}
+
 nixos.test: check-target
 	sudo nixos-rebuild test --flake .#${TARGET}
 
