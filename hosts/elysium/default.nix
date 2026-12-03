@@ -19,6 +19,7 @@ specialArgs.nixpkgs-2605.lib.nixosSystem {
     ../../mixins/cli/fish.nix
     ../../mixins/cli/neovim.nix
     ../../mixins/system/amd-pstate-balance-power.nix
+    ../../mixins/system/attic-push.nix
     ../../mixins/system/coder-attic-precache.nix
     ../../mixins/system/coder-base-image.nix
     ../../mixins/system/garbage-collection.nix
