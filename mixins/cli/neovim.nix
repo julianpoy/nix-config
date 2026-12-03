@@ -16,5 +16,6 @@
     python3Packages.pynvim
     ripgrep
     fd
+    tree-sitter
   ];
 }
