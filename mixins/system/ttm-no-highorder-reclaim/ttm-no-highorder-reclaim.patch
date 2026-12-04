@@ -1,0 +1,38 @@
+Subject: drm/ttm/pool: do not reclaim for higher order pool allocations
+
+On 7.3, xe allocates its beneficial order (order 9, 2M) with
+__GFP_RETRY_MAYFAIL, so under memory fragmentation kwin_wayland stalls in
+direct reclaim and compaction inside xe_ttm_tt_populate, and the desktop
+hitches after a long uptime.
+
+Remove reclaim for every order above 0 and drop the retry at the
+beneficial order. The pool already falls back to lower orders when a
+higher order allocation fails, and order 0 keeps the normal reclaim path.
+
+This is the workaround from the xe issue below. Upstream fixes are not
+merged yet, so drop this patch once they land.
+
+Link: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9516
+---
+ drivers/gpu/drm/ttm/ttm_pool.c | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
+
+diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
+--- a/drivers/gpu/drm/ttm/ttm_pool.c
++++ b/drivers/gpu/drm/ttm/ttm_pool.c
+@@ -180,14 +180,9 @@
+ 	 * Do not add latency to the allocation path for allocations orders
+ 	 * device tolds us do not bring them additional performance gains.
+ 	 */
+-	if (order && beneficial_order && order != beneficial_order)
++	if (order)
+ 		gfp_flags &= ~__GFP_RECLAIM;
+ 
+-	if (beneficial_order && order == beneficial_order) {
+-		gfp_flags &= ~__GFP_NORETRY;
+-		gfp_flags |= __GFP_RETRY_MAYFAIL;
+-	}
+-
+ 	if (!ttm_pool_uses_dma_alloc(pool)) {
+ 		p = alloc_pages_node(pool->nid, gfp_flags, order);
+ 		if (p) {
