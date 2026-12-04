@@ -23,6 +23,7 @@ specialArgs.nixpkgs-2605.lib.nixosSystem {
     ../../mixins/system/coder-attic-precache.nix
     ../../mixins/system/coder-base-image.nix
     ../../mixins/system/garbage-collection.nix
+    ../../mixins/system/hosts-attic-precache.nix
     ../../mixins/system/k3s-nvidia.nix
     ({pkgs, ...}: {boot.kernelPackages = pkgs.linuxPackages_6_18;})
     ../../mixins/system/libvirt-kvm.nix
