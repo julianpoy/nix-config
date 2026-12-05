@@ -7,7 +7,7 @@
   imports = [
     ../../applications/prismlauncher.nix
     ../../applications/darktable.nix
-    ../../applications/discord-flatpak.nix
+    ../../applications/discord.nix
     ../../applications/element.nix
     ../../applications/firefox.nix
     ../../applications/gimp.nix

@@ -17,7 +17,7 @@ specialArgs.nixpkgs-2605.lib.nixosSystem {
 
     ../../mixins/shared/base
 
-    ../../mixins/applications/discord-flatpak.nix
+    ../../mixins/applications/discord.nix
     ../../mixins/applications/firefox.nix
     ../../mixins/applications/jetbrains/datagrip.nix
     ../../mixins/applications/jetbrains/gateway.nix

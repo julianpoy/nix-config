@@ -19,7 +19,7 @@ specialArgs.nixpkgs-2605.lib.nixosSystem {
 
     ../../mixins/applications/darktable.nix
     ../../mixins/applications/dbeaver.nix
-    ../../mixins/applications/discord-flatpak.nix
+    ../../mixins/applications/discord.nix
     ../../mixins/applications/firefox.nix
     ../../mixins/applications/gimp.nix
     ../../mixins/applications/google-chrome.nix
