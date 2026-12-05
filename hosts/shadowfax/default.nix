@@ -50,7 +50,6 @@ specialArgs.nixpkgs-2611.lib.nixosSystem {
     ../../mixins/cli/neovim.nix
     ../../mixins/system/ambient-keyboard-backlight-plasma.nix
     ../../mixins/system/appimage.nix
-    ../../mixins/system/attic-push.nix
     ../../mixins/system/bluetooth.nix
     ../../mixins/system/audio/airplay.nix
     ../../mixins/system/audio/framework-13-intel-core-ultra-series3-dolby-custom
