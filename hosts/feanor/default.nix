@@ -41,6 +41,7 @@ specialArgs.nixpkgs-2611.lib.nixosSystem {
     ../../mixins/applications/zoom-us.nix
     ../../mixins/cli/coder.nix
     ../../mixins/cli/claude-code.nix
+    ../../mixins/cli/diff-webui.nix
     ../../mixins/cli/doctl.nix
     ../../mixins/cli/fish.nix
     ../../mixins/cli/github.nix
