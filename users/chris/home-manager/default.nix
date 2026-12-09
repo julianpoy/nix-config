@@ -12,6 +12,7 @@
       ../../home-manager-mixins/tmux-julianpoy.nix
 
       ./git.nix
+      ./plasma.nix
       ./shell.nix
       ./yubikey-ssh.nix
     ];
