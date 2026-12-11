@@ -16,6 +16,7 @@
                 create-stream = {
                   "stream.props" = {
                     "node.group" = "pipewire.dummy";
+                    "state.restore-props" = false;
                   };
                 };
               };
