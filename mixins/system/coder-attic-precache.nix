@@ -34,11 +34,15 @@ in {
     wants = ["network-online.target"];
     after = ["network-online.target"];
     restartIfChanged = false;
-    environment.XDG_CONFIG_HOME = "${atticConfig}";
+    environment = {
+      XDG_CONFIG_HOME = "${atticConfig}";
+      NIX_REMOTE = "daemon";
+    };
     serviceConfig = {
       Type = "oneshot";
       ExecStart = "${precache}/bin/coder-attic-precache";
       StateDirectory = "coder-attic-precache";
+      TimeoutStartSec = "4h";
       CPUSchedulingPolicy = "idle";
       IOSchedulingClass = "idle";
     };

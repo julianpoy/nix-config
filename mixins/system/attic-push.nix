@@ -23,9 +23,13 @@
         --property=SyslogIdentifier=attic-push \
         --property=Restart=on-failure \
         --property=RestartSec=30 \
+        --property=StartLimitBurst=5 \
+        --property=StartLimitIntervalSec=6h \
+        --property=RuntimeMaxSec=1h \
         --property=CPUSchedulingPolicy=idle \
         --property=IOSchedulingClass=idle \
         --setenv=XDG_CONFIG_HOME=${atticConfig} \
+        --setenv=NIX_REMOTE=daemon \
         ${lib.getExe pkgs.attic-client} push --no-closure tartarus "''${output_paths[@]}" || true
     '';
   };
