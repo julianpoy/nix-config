@@ -123,6 +123,16 @@ If the software does not exist somewhere in the `mixins` folder then:
 6. Add it (alphabetically please) to the list of software in your mixins list.
 7. Follow the steps in [updating config](#updating-config).
 
+### Mixins and Users
+
+Mixins must not contain user-specific config. If a user needs something because a mixin is enabled (a group, a polkit owner, etc), put it in that user's `users/NAME/default.nix` behind a `lib.mkIf` on the option the mixin enables. For example:
+
+```nix
+programs._1password-gui.polkitPolicyOwners = lib.mkIf config.programs._1password-gui.enable ["julian"];
+```
+
+Hosts must only import a user through its entry point, like `(import ../../users/NAME {stateVersion = "25.05";})`. Hosts must never import any other file from the `users` directory, and mixins must never import anything from the `users` directory.
+
 ### Updating Config on a Remote System
 
 ```
