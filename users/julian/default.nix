@@ -19,6 +19,8 @@
       (lib.mkIf (config.virtualisation.libvirtd.enable) "libvirtd")
       (lib.mkIf (config.virtualisation.virtualbox.host.enable) "vboxusers")
       (lib.mkIf (config.virtualisation.docker.enable) "docker")
+      (lib.mkIf (config.programs.ydotool.enable) "input")
+      (lib.mkIf (config.programs.ydotool.enable) config.programs.ydotool.group)
     ];
     hashedPassword = "$y$j9T$anxWvMNhRJmSoFzgYKY1U/$AivFwYsS/9Cwh8D7OAEjbdA.wnbE1VQr9MwNOlXpC43";
   };

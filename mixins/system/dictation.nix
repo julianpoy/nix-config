@@ -387,8 +387,6 @@
 in {
   programs.ydotool.enable = true;
 
-  users.users.julian.extraGroups = ["input" config.programs.ydotool.group];
-
   # Scancode 0x100c6 is the airplane-mode key, read with evtest.
   services.udev.extraHwdb = ''
     evdev:input:b0018v32ACp0006*
