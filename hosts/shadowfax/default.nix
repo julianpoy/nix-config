@@ -17,6 +17,7 @@ specialArgs.nixpkgs-2611.lib.nixosSystem {
 
     ../../mixins/shared/base
 
+    ../../mixins/applications/1password.nix
     ../../mixins/applications/chromaforge.nix
     ../../mixins/applications/cura.nix
     ../../mixins/applications/darktable.nix
