@@ -24,6 +24,7 @@ mkHost {
     ../../mixins/applications/dbeaver.nix
     ../../mixins/applications/discord.nix
     ../../mixins/applications/element.nix
+    ../../mixins/applications/feynote.nix
     ../../mixins/applications/firefox.nix
     ../../mixins/applications/gimp.nix
     ../../mixins/applications/google-chrome.nix
