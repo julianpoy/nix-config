@@ -16,7 +16,7 @@ mkHost {
 
     "${specialArgs.nixos-hardware}/framework/13-inch/7040-amd"
 
-    ../../mixins/shared/base
+    ../shared/base
 
     ../../mixins/applications/darktable.nix
     ../../mixins/applications/discord.nix

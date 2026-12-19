@@ -41,6 +41,7 @@
       map
       readDir
       attrNames
+      filter
       ;
 
     mkHost = {
@@ -79,6 +80,6 @@
         inherit mkHost;
         specialArgs = inputs;
       };
-    }) (attrNames (readDir ./hosts)));
+    }) (filter (name: name != "shared") (attrNames (readDir ./hosts))));
   };
 }

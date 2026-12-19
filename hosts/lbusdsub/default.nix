@@ -9,7 +9,7 @@ mkHost {
 
     (import ../../users/alexis {stateVersion = "26.05";})
 
-    ../../mixins/shared/base
+    ../shared/base
 
     ../../mixins/applications/discord.nix
     ../../mixins/applications/firefox.nix

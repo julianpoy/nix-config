@@ -9,7 +9,7 @@ mkHost {
 
     (import ../../users/julian {stateVersion = "26.05";})
 
-    ../../mixins/shared/base
+    ../shared/base
 
     # Customize below this line!
     ../../mixins/applications/blender.nix

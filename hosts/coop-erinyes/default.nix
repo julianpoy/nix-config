@@ -10,8 +10,8 @@ mkHost {
     (import ../../users/coop {stateVersion = "25.05";})
     (import ../../users/coop-admin {stateVersion = "25.05";})
 
-    ../../mixins/shared/base
-    ../../mixins/shared/coop
+    ../shared/base
+    ../shared/coop
 
     ../../mixins/system/nvidia.nix
   ];

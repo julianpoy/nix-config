@@ -15,7 +15,7 @@ mkHost {
 
     "${specialArgs.nixos-hardware}/framework/12-inch/13th-gen-intel"
 
-    ../../mixins/shared/base
+    ../shared/base
     ../../mixins/applications/dbeaver.nix
     ../../mixins/applications/discord.nix
     ../../mixins/applications/element.nix

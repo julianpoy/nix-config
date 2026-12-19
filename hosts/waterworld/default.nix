@@ -9,8 +9,8 @@ mkHost {
 
     (import ../../users/boushi {stateVersion = "25.05";})
 
-    ../../mixins/shared/base
-    ../../mixins/shared/boush
+    ../shared/base
+    ../shared/boush
 
     ../../mixins/system/bluetooth.nix
     ../../mixins/system/garbage-collection.nix

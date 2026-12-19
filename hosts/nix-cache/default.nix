@@ -9,7 +9,7 @@ mkHost {
 
     (import ../../users/tartarus {stateVersion = "25.05";})
 
-    ../../mixins/shared/base/default.headless.nix
+    ../shared/base/default.headless.nix
 
     ../../mixins/cli/fish.nix
     ../../mixins/cli/neovim.nix

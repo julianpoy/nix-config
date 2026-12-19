@@ -5,23 +5,23 @@
   ...
 }: {
   imports = [
-    ../../applications/firefox.nix
-    ../../applications/logitech.nix
-    ../../applications/oversteer.nix
-    ../../applications/prismlauncher.nix
-    ../../applications/steam.nix
-    ../../applications/steam-mod-extrapackages.nix
-    ../../cli/coder.nix
-    ../../cli/fish.nix
-    ../../cli/steam-run.nix
-    ../../system/attic-push.nix
-    ../../system/auto-upgrade.nix
-    ../../system/bluetooth.nix
-    ../../system/dotnet-sdk-9.nix
-    ../../system/garbage-collection.nix
-    ../../system/memtest86.nix
-    ../../system/swap16.nix
-    ../../system/xone.nix
+    ../../../mixins/applications/firefox.nix
+    ../../../mixins/applications/logitech.nix
+    ../../../mixins/applications/oversteer.nix
+    ../../../mixins/applications/prismlauncher.nix
+    ../../../mixins/applications/steam.nix
+    ../../../mixins/applications/steam-mod-extrapackages.nix
+    ../../../mixins/cli/coder.nix
+    ../../../mixins/cli/fish.nix
+    ../../../mixins/cli/steam-run.nix
+    ../../../mixins/system/attic-push.nix
+    ../../../mixins/system/auto-upgrade.nix
+    ../../../mixins/system/bluetooth.nix
+    ../../../mixins/system/dotnet-sdk-9.nix
+    ../../../mixins/system/garbage-collection.nix
+    ../../../mixins/system/memtest86.nix
+    ../../../mixins/system/swap16.nix
+    ../../../mixins/system/xone.nix
   ];
 
   users.users.root.openssh.authorizedKeys.keys = [

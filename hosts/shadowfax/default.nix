@@ -15,7 +15,7 @@ mkHost {
 
     "${specialArgs.nixos-hardware}/framework/13-inch/intel-core-ultra-series3"
 
-    ../../mixins/shared/base
+    ../shared/base
 
     ../../mixins/applications/1password.nix
     ../../mixins/applications/chromaforge.nix

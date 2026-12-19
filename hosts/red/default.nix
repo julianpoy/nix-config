@@ -9,7 +9,7 @@ mkHost {
 
     (import ../../users/chris {stateVersion = "26.05";})
 
-    ../../mixins/shared/base
+    ../shared/base
 
     ../../mixins/applications/dbeaver.nix
     ../../mixins/applications/discord.nix

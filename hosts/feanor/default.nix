@@ -9,7 +9,7 @@ mkHost {
 
     (import ../../users/julian {stateVersion = "25.05";})
 
-    ../../mixins/shared/base
+    ../shared/base
 
     ../../mixins/applications/blender.nix
     ../../mixins/applications/chromaforge.nix

@@ -8,7 +8,7 @@ mkHost {
 
     (import ../../users/coder {stateVersion = "25.05";})
 
-    ../../mixins/shared/base/default.headless.nix
+    ../shared/base/default.headless.nix
 
     ../../mixins/cli/coder.nix
     ../../mixins/cli/docker.nix
