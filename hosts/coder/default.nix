@@ -1,14 +1,11 @@
-{specialArgs, ...}:
-specialArgs.nixpkgs-2605.lib.nixosSystem {
-  inherit specialArgs;
-  system = "x86_64-linux";
+{mkHost, ...}:
+mkHost {
+  release = "2605";
   modules = [
     ./configuration.nix
     ./hardware-configuration.nix
     ./qcow.nix
 
-    (import "${specialArgs.home-manager-2605}/nixos")
-    ({...}: {home-manager.extraSpecialArgs = specialArgs;})
     (import ../../users/coder {stateVersion = "25.05";})
 
     ../../mixins/shared/base/default.headless.nix

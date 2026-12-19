@@ -77,9 +77,7 @@ If either of those two are not true, _you must change it_. I recommend using `ls
 
 ### Updating to a New Major NixOS Version
 
-You'll most likely only need to change two lines of your config, like this:
-
-https://github.com/julianpoy/nix-config/pull/13/changes
+You'll most likely only need to change the `release` line in your `hosts/YOUR_HOST/default.nix`, like `release = "2605";` to `release = "2611";`.
 
 Then follow the steps in [updating config](#updating-config). If you see any errors, then you'll need to do more work depending - most upgrades are pretty much no work though.
 

@@ -42,6 +42,22 @@
       readDir
       attrNames
       ;
+
+    mkHost = {
+      release,
+      modules,
+    }:
+      inputs."nixpkgs-${release}".lib.nixosSystem {
+        specialArgs = inputs;
+        system = "x86_64-linux";
+        modules =
+          [
+            inputs.disko.nixosModules.disko
+            (import "${inputs."home-manager-${release}"}/nixos")
+            {home-manager.extraSpecialArgs = inputs;}
+          ]
+          ++ modules;
+      };
   in {
     devShells = let
       systems = ["x86_64-linux" "aarch64-linux" "aarch64-darwin"];
@@ -60,6 +76,7 @@
     nixosConfigurations = listToAttrs (map (name: {
       inherit name;
       value = import ./hosts/${name}/default.nix {
+        inherit mkHost;
         specialArgs = inputs;
       };
     }) (attrNames (readDir ./hosts)));

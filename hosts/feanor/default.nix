@@ -1,16 +1,12 @@
-{specialArgs, ...}:
-specialArgs.nixpkgs-2611.lib.nixosSystem {
-  inherit specialArgs;
-  system = "x86_64-linux";
+{mkHost, ...}:
+mkHost {
+  release = "2611";
   modules = [
-    specialArgs.disko.nixosModules.disko
     ./disk-config.nix
 
     ./configuration.nix
     ./hardware-configuration.nix
 
-    (import "${specialArgs.home-manager-2611}/nixos")
-    ({...}: {home-manager.extraSpecialArgs = specialArgs;})
     (import ../../users/julian {stateVersion = "25.05";})
 
     ../../mixins/shared/base

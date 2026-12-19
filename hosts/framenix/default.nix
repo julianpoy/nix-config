@@ -1,15 +1,16 @@
-{specialArgs, ...}:
-specialArgs.nixpkgs-2605.lib.nixosSystem {
-  inherit specialArgs;
-  system = "x86_64-linux";
+{
+  mkHost,
+  specialArgs,
+  ...
+}:
+mkHost {
+  release = "2605";
   modules = [
     ./disk-config.nix
 
     ./configuration.nix
     ./hardware-configuration.nix
 
-    (import "${specialArgs.home-manager-2605}/nixos")
-    ({...}: {home-manager.extraSpecialArgs = specialArgs;})
     (import ../../users/wesley {stateVersion = "25.05";})
 
     "${specialArgs.nixos-hardware}/framework/12-inch/13th-gen-intel"
