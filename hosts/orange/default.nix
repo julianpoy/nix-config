@@ -37,8 +37,6 @@ mkHost {
     ../../mixins/cli/docker.nix
     ../../mixins/cli/fish.nix
     ../../mixins/cli/github.nix
-    ../../mixins/cli/imagemagick.nix
-    ../../mixins/cli/inotify-tools.nix
     ../../mixins/cli/neovim.nix
     ../../mixins/system/audio/block-mic-autoadjust.nix
     ../../mixins/system/audio/framework-13-7040-amd.nix
