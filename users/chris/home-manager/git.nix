@@ -12,6 +12,7 @@
       tag.gpgSign = true;
       user.signingkey = "0x490DEEFCA7F3BE86";
       gpg.format = "openpgp";
+      core.editor = "nvim";
     };
   };
 }
