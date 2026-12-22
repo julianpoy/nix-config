@@ -22,6 +22,7 @@
     hashedPassword = "$y$j9T$mH3FvkE0KX6hUfNg66JBv1$64k2G/F.diXH7ifWg1sXjNY5HG2FnitOBpSPvAXkAY4";
   };
 
+  users.users.chris.shell = pkgs.fish;
   users.users.chris.openssh.authorizedKeys.keys = [];
 
   home-manager.users.chris.home.stateVersion = stateVersion;
