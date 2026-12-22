@@ -33,7 +33,7 @@ mkHost {
     ../../mixins/applications/zoom-us.nix
     ../../mixins/cli/claude-code.nix
     ../../mixins/cli/coder.nix
-    ../../mixins/cli/docker.nix.nix
+    ../../mixins/cli/docker.nix
     ../../mixins/cli/fish.nix
     ../../mixins/cli/neovim.nix
     ../../mixins/system/audio/block-mic-autoadjust.nix
