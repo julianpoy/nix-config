@@ -17,6 +17,7 @@ mkHost {
 
     ../shared/base
 
+    ../../mixins/applications/blender.nix
     ../../mixins/applications/dbeaver.nix
     ../../mixins/applications/discord.nix
     ../../mixins/applications/firefox.nix
@@ -27,9 +28,12 @@ mkHost {
     ../../mixins/applications/obs.nix
     ../../mixins/applications/spotify.nix
     ../../mixins/applications/steam.nix
+    ../../mixins/applications/unity.nix
     ../../mixins/applications/vlc.nix
     ../../mixins/applications/zoom-us.nix
+    ../../mixins/cli/claude-code.nix
     ../../mixins/cli/coder.nix
+    ../../mixins/cli/docker.nix
     ../../mixins/cli/fish.nix
     ../../mixins/cli/neovim.nix
     ../../mixins/system/audio/block-mic-autoadjust.nix
