@@ -13,18 +13,11 @@ jobs:
       matrix: ${{ steps.enumerate.outputs.matrix }}
     steps:
       - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v31
 
       - id: enumerate
-        shell: bash
         run: |
-          set -euo pipefail
-          names=()
-          for dir in hosts/*/; do
-            name="${dir#hosts/}"
-            names+=("${name%/}")
-          done
-
-          matrix="$(printf '%s\n' "${names[@]}" | jq -Rsc 'split("\n") | map(select(length > 0))')"
+          matrix="$(nix eval --json .#nixosConfigurations --apply builtins.attrNames)"
           echo "Evaluating: $matrix"
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
