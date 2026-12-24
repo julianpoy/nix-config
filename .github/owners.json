@@ -1,0 +1,29 @@
+{
+  "Boushi": [
+    "hosts/compaq",
+    "hosts/lapfox",
+    "hosts/shared/boush",
+    "hosts/waterworld",
+    "users/boushi"
+  ],
+  "ChrisMeyer7088": [
+    "hosts/orange",
+    "hosts/red",
+    "users/chris",
+    "users/coop-cmeyer"
+  ],
+  "huangw1493": [
+    "hosts/framenix",
+    "users/wesley"
+  ],
+  "junomars": [
+    "hosts/flatbox",
+    "users/juno"
+  ],
+  "mbotsko7": [
+    "hosts/pascal",
+    "hosts/tars",
+    "users/bardsko",
+    "users/brisa"
+  ]
+}

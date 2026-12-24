@@ -1,0 +1,92 @@
+name: self service
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, ready_for_review]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: self-service-${{ github.event.pull_request.number }}
+
+jobs:
+  approve:
+    name: approve owned changes
+    if: vars.BOT_CLIENT_ID != '' && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    environment:
+      name: bot
+      deployment: false
+    env:
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      AUTHOR: ${{ github.event.pull_request.user.login }}
+      SENDER: ${{ github.event.sender.login }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - id: owner
+        name: Check whether the author owns anything
+        run: |
+          jq -r --arg author "$AUTHOR" '"listed=\(has($author))"' .github/owners.json >> "$GITHUB_OUTPUT"
+
+      - id: token
+        if: steps.owner.outputs.listed == 'true'
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.BOT_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Approve or withdraw approval
+        if: steps.owner.outputs.listed == 'true'
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          BOT: ${{ steps.token.outputs.app-slug }}[bot]
+        run: |
+          set -o pipefail
+
+          count="$(gh api "repos/$GH_REPO/pulls/$PR" --jq .changed_files)"
+          unowned="$(
+            gh api --paginate --slurp "repos/$GH_REPO/pulls/$PR/files?per_page=100" \
+              | jq -r --arg author "$AUTHOR" --arg count "$count" --slurpfile owners .github/owners.json \
+                -f .github/unowned-files.jq
+          )"
+          head="$(gh api "repos/$GH_REPO/pulls/$PR" --jq .head.sha)"
+
+          if [ -z "$unowned" ] && [ "$SENDER" = "$AUTHOR" ] && [ "$head" = "$HEAD_SHA" ]; then
+            gh api "repos/$GH_REPO/pulls/$PR/reviews" --silent \
+              -f event=APPROVE \
+              -f commit_id="$HEAD_SHA" \
+              -f body="$AUTHOR owns every change in this PR."
+            exit 0
+          fi
+
+          {
+            echo "This PR needs a review from ${GH_REPO%%/*}."
+            echo
+            if [ -n "$unowned" ]; then
+              echo "$AUTHOR does not own these files:"
+              echo '```'
+              echo "$unowned"
+              echo '```'
+            elif [ "$SENDER" != "$AUTHOR" ]; then
+              echo "$SENDER pushed to a PR that $AUTHOR opened."
+            else
+              echo "The PR changed during this check."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          gh api --paginate "repos/$GH_REPO/pulls/$PR/reviews?per_page=100" \
+            --jq ".[] | select(.user.login == \"$BOT\" and .state == \"APPROVED\") | .id" \
+            | while read -r review; do
+              gh api -X PUT "repos/$GH_REPO/pulls/$PR/reviews/$review/dismissals" --silent \
+                -f event=DISMISS \
+                -f message="This PR now has changes that need a review."
+            done

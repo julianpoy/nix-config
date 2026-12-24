@@ -81,6 +81,12 @@ The dev shell installs a pre-commit hook that formats staged nix files.
 3. Run `make nixos.switch`
 4. Commit and push your changes
 
+### Managing Your Own Hosts and Users
+
+`.github/owners.json` lists the hosts and users that each person owns. If you open a PR that only changes things you own, a bot approves it and you can merge it yourself once CI passes. You can also add new files to the `mixins` folder.
+
+Anything else needs a review from Julian, including changes to existing mixins. A comment on the PR lists the hosts that it affects.
+
 ### Updating to a New Major NixOS Version
 
 You'll most likely only need to change the `release` line in your `hosts/YOUR_HOST/default.nix`, like `release = "2605";` to `release = "2611";`.
