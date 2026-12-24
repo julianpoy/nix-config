@@ -3,5 +3,13 @@
   pkgs,
   ...
 }: {
-  environment.systemPackages = with pkgs; [gh];
+  home-manager.sharedModules = [
+    {
+      programs.gh = {
+        enable = true;
+        gitCredentialHelper.enable = false;
+        settings.git_protocol = "ssh";
+      };
+    }
+  ];
 }
