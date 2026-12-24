@@ -17,7 +17,7 @@
 
       workspace = {
         lookAndFeel = "org.kde.breezedark.desktop";
-        wallpaper = ./rainier.jpg;
+        wallpaper = "${./rainier.jpg}";
         wallpaperFillMode = "preserveAspectCrop";
       };
 
@@ -32,7 +32,7 @@
       kscreenlocker = {
         autoLock = false;
         lockOnResume = false;
-        appearance.wallpaper = ./rainier.jpg;
+        appearance.wallpaper = "${./rainier.jpg}";
       };
 
       panels = [
