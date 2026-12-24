@@ -29,14 +29,70 @@ jobs:
       fail-fast: false
       matrix:
         host: ${{ fromJSON(needs.hosts.outputs.matrix) }}
+    env:
+      HOST: ${{ matrix.host }}
+      SYSTEM: nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel.drvPath
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
       - uses: cachix/install-nix-action@v31
 
-      - name: Evaluate ${{ matrix.host }}
+      - id: eval
+        name: Evaluate ${{ matrix.host }}
         run: |
-          nix eval --raw \
-            ".#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel.drvPath"
+          drv="$(nix eval --raw ".#$SYSTEM")"
+          echo "$drv"
+          echo "drv=$drv" >> "$GITHUB_OUTPUT"
+
+      - name: Compare with base branch
+        if: github.event_name == 'pull_request'
+        env:
+          DRV: ${{ steps.eval.outputs.drv }}
+        run: |
+          git worktree add "$RUNNER_TEMP/base" HEAD^1
+          mkdir "$RUNNER_TEMP/affected"
+          if ! base_drv="$(nix eval --raw "$RUNNER_TEMP/base#$SYSTEM")" || [ "$base_drv" != "$DRV" ]; then
+            echo "$HOST" > "$RUNNER_TEMP/affected/$HOST"
+          fi
+
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'pull_request'
+        with:
+          name: affected-${{ matrix.host }}
+          path: ${{ runner.temp }}/affected
+          if-no-files-found: ignore
+          overwrite: true
+          retention-days: 1
+
+  affected:
+    name: affected hosts
+    needs: eval
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: affected-*
+          path: affected
+          merge-multiple: true
+
+      - name: Comment on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          mkdir -p affected
+          hosts="$(find affected -type f -printf '* %f\n' | sort)"
+          if [ -n "$hosts" ]; then
+            body="Hosts affected by this PR:"$'\n\n'"$hosts"
+          else
+            body="No hosts are affected by this PR."
+          fi
+          gh pr comment "$PR" --edit-last --create-if-none --body "$body"
 
   lint:
     name: lint
