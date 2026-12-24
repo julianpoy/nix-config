@@ -66,6 +66,10 @@ If either of those two are not true, _you must change it_. I recommend using `ls
 
 ## A reference guide
 
+### Dev Shell
+
+If you have direnv, run `direnv allow` once in your clone and the dev shell will load whenever you enter it. Otherwise, run `nix develop`.
+
 ### Updating Config
 
 (possible precursor step is `git pull`, should you desire it)
