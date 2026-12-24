@@ -9,7 +9,7 @@
   boot.loader.grub.device = "nodev";
 
   boot.resumeDevice = "/dev/mapper/crypted";
-  boot.kernelParams = ["resume_offset=89352192"];
+  boot.kernelParams = ["resume_offset=89352192" "acpi=copy_dsdt"];
 
   systemd.sleep.settings.Sleep.HibernateDelaySec = "2h";
 
