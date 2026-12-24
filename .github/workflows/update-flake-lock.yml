@@ -1,0 +1,39 @@
+name: update flake.lock
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    name: update flake.lock
+    if: vars.BOT_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    environment:
+      name: bot
+      deployment: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+
+      - id: token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.BOT_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - uses: DeterminateSystems/update-flake-lock@v29
+        with:
+          token: ${{ steps.token.outputs.token }}
+          commit-msg: "feat: bump flake.lock"
+          pr-title: "feat: bump flake.lock"
+          pr-body: |
+            ```
+            {{ env.GIT_COMMIT_MESSAGE }}
+            ```
