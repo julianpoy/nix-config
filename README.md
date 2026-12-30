@@ -89,7 +89,9 @@ Anything else needs a review from Julian, including changes to existing mixins. 
 
 ### Updating to a New Major NixOS Version
 
-You'll most likely only need to change the `release` line in your `hosts/YOUR_HOST/default.nix`, like `release = "2605";` to `release = "2611";`.
+When a new NixOS version is released, a bot opens a PR for each host that is on an older one and asks the host's owner to review it. If the checks fail, push your fixes to that PR. If you close the PR, the bot won't open another one for that version.
+
+To update a host yourself, you'll most likely only need to change the `release` line in your `hosts/YOUR_HOST/default.nix`, like `release = "2605";` to `release = "2611";`.
 
 Then follow the steps in [updating config](#updating-config). If you see any errors, then you'll need to do more work depending - most upgrades are pretty much no work though.
 

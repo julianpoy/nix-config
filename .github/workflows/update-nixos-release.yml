@@ -1,0 +1,173 @@
+name: update nixos release
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  find:
+    name: find outdated hosts
+    if: vars.BOT_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.latest.outputs.version }}
+      release: ${{ steps.latest.outputs.release }}
+      current: ${{ steps.latest.outputs.current }}
+      hosts: ${{ steps.hosts.outputs.hosts }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: latest
+        name: Find the latest NixOS release
+        shell: bash
+        run: |
+          versions="$(
+            git ls-remote --tags --refs https://github.com/NixOS/nixpkgs 'refs/tags/[0-9][0-9].[0-9][0-9]' \
+              | sed 's|.*/||' \
+              | sort -rV
+          )"
+
+          version=""
+          for candidate in $versions; do
+            if [ -n "$(git ls-remote --heads https://github.com/nix-community/home-manager "refs/heads/release-$candidate")" ]; then
+              version="$candidate"
+              break
+            fi
+          done
+
+          if [ -z "$version" ]; then
+            echo "No NixOS release has a matching home-manager branch."
+            exit 1
+          fi
+
+          current="$(grep -oP '^ *nixpkgs-\K[0-9]{4}(?=\.url)' flake.nix | sort | tail -n 1)"
+
+          echo "Latest release: $version, newest in flake.nix: $current"
+          {
+            echo "version=$version"
+            echo "release=${version/./}"
+            echo "current=$current"
+          } >> "$GITHUB_OUTPUT"
+
+      - id: hosts
+        name: Find hosts that need a PR
+        if: steps.latest.outputs.release <= steps.latest.outputs.current
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE: ${{ steps.latest.outputs.release }}
+        run: |
+          hosts="[]"
+          for file in hosts/*/default.nix; do
+            host="$(basename "$(dirname "$file")")"
+            host_release="$(grep -oP '^ *release = "\K[0-9]{4}(?=";)' "$file")"
+            if [ "$host_release" -ge "$RELEASE" ]; then
+              continue
+            fi
+
+            prs="$(gh pr list --state all --head "bump-$host-$RELEASE" --json number --jq length)"
+            if [ "$prs" -gt 0 ]; then
+              echo "$host already has a PR for $RELEASE"
+              continue
+            fi
+
+            reviewers="$(
+              jq -r --arg dir "hosts/$host" --arg fallback "${GH_REPO%%/*}" \
+                '[to_entries[] | select(any(.value[]; . == $dir)) | .key] | if length == 0 then $fallback else join(",") end' \
+                .github/owners.json
+            )"
+            hosts="$(jq -c --arg host "$host" --arg reviewers "$reviewers" '. + [{$host, $reviewers}]' <<< "$hosts")"
+          done
+
+          echo "Needs a PR: $hosts"
+          echo "hosts=$hosts" >> "$GITHUB_OUTPUT"
+
+  add-release:
+    name: add ${{ needs.find.outputs.release }}
+    needs: find
+    if: needs.find.outputs.release > needs.find.outputs.current
+    runs-on: ubuntu-latest
+    environment:
+      name: bot
+      deployment: false
+    env:
+      VERSION: ${{ needs.find.outputs.version }}
+      RELEASE: ${{ needs.find.outputs.release }}
+      CURRENT: ${{ needs.find.outputs.current }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+
+      - name: Add the inputs
+        run: |
+          sed -i -E \
+            -e "/^ *home-manager-/! s/follows = \"(nixpkgs|home-manager)-$CURRENT\"/follows = \"\1-$RELEASE\"/" \
+            -e "/^ *nixpkgs-$CURRENT\.url/ { p; s/nixpkgs-$CURRENT/nixpkgs-$RELEASE/; s|/nixos-[0-9.]+|/nixos-$VERSION| }" \
+            -e "/^ *home-manager-$CURRENT\.url/ { N; p; s/-$CURRENT/-$RELEASE/g; s|/release-[0-9.]+|/release-$VERSION| }" \
+            flake.nix
+          sed -i -E "s/nixpkgs-[0-9]{4}/nixpkgs-$RELEASE/" devShell.nix
+          nix flake lock
+
+      - id: token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.BOT_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ steps.token.outputs.token }}
+          sign-commits: true
+          branch: add-${{ env.RELEASE }}
+          commit-message: "feat: add ${{ env.RELEASE }}"
+          title: "feat: add ${{ env.RELEASE }}"
+          body: Adds NixOS ${{ env.VERSION }}. Hosts get their own PRs once this is merged.
+          reviewers: ${{ github.repository_owner }}
+
+  bump-host:
+    name: bump ${{ matrix.host }}
+    needs: find
+    if: needs.find.outputs.hosts != '' && needs.find.outputs.hosts != '[]'
+    runs-on: ubuntu-latest
+    environment:
+      name: bot
+      deployment: false
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.find.outputs.hosts) }}
+    env:
+      HOST: ${{ matrix.host }}
+      VERSION: ${{ needs.find.outputs.version }}
+      RELEASE: ${{ needs.find.outputs.release }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Change the release
+        run: sed -i -E "s/^( *release = )\"[0-9]{4}\";/\1\"$RELEASE\";/" "hosts/$HOST/default.nix"
+
+      - id: token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.BOT_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ steps.token.outputs.token }}
+          sign-commits: true
+          branch: bump-${{ env.HOST }}-${{ env.RELEASE }}
+          commit-message: "feat: ${{ env.HOST }} to ${{ env.RELEASE }}"
+          title: "feat: ${{ env.HOST }} to ${{ env.RELEASE }}"
+          body: Updates ${{ env.HOST }} to NixOS ${{ env.VERSION }}.
+          reviewers: ${{ matrix.reviewers }}
