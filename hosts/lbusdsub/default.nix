@@ -1,6 +1,6 @@
 {mkHost, ...}:
 mkHost {
-  release = "2605";
+  release = "2611";
   modules = [
     ./disk-config.nix
 
