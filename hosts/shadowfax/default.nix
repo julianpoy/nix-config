@@ -32,9 +32,11 @@ mkHost {
     ../../mixins/applications/libreoffice.nix
     ../../mixins/applications/lightcraft.nix
     ../../mixins/applications/logitech.nix
+    ../../mixins/applications/logseq.nix
     ../../mixins/applications/mozilla-vpn.nix
     ../../mixins/applications/nextcloud-desktop.nix
     ../../mixins/applications/obs.nix
+    ../../mixins/applications/obsidian.nix
     ../../mixins/applications/opera-flatpak.nix
     ../../mixins/applications/orca-slicer.nix
     ../../mixins/applications/pince.nix
